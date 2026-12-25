@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="siyah">#FF000000</color>
+    <color name="klasor">#FF3D3D42</color>
+    <style name="Ana" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/siyah</item>
+        <item name="android:statusBarColor">@color/siyah</item>
+        <item name="android:navigationBarColor">@color/siyah</item>
+        <item name="android:colorAccent">#FFE5262B</item>
+    </style>
+    <style name="Pencere" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.6</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:colorAccent">#FFE5262B</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

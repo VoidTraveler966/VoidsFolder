@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.voidtraveler.klasor" android:versionCode="4" android:versionName="0.4">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent>
+    </queries>
+    <application android:label="Void's Folder" android:icon="@mipmap/ikon" android:theme="@style/Ana"
+        android:allowBackup="true">
+        <activity android:name=".AnaActivity" android:exported="true" android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name=".KlasorActivity" android:exported="false" android:theme="@style/Pencere"
+            android:taskAffinity="" android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"/>
+        <!-- Uygulamalar kısmındaki klasör simgeleri. Sıra Ayir.AD ile aynı. -->
+        <activity-alias android:name=".Klasor0" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:label="Oyun" android:icon="@mipmap/ikon_oyun">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor1" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:label="Sosyal" android:icon="@mipmap/ikon_sosyal">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor2" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:label="Okul" android:icon="@mipmap/ikon_okul">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor3" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:label="Araçlar" android:icon="@mipmap/ikon_arac">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor4" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:label="Medya" android:icon="@mipmap/ikon_medya">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor5" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:label="Diğer" android:icon="@mipmap/ikon_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <!-- Aynı klasörler, Android görünümünün simgeleriyle. Görünüm seçilince Cekmece açar. -->
+        <activity-alias android:name=".KlasorAndroid0" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Oyun" android:icon="@mipmap/android_oyun">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid1" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Sosyal" android:icon="@mipmap/android_sosyal">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid2" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Okul" android:icon="@mipmap/android_okul">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid3" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Araçlar" android:icon="@mipmap/android_arac">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid4" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Medya" android:icon="@mipmap/android_medya">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid5" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Diğer" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <receiver android:name=".Guncellendi" android:exported="false">
+            <intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter>
+        </receiver>
+        <service android:name=".TazeleIsi" android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE"/>
+    </application>
+</manifest>
