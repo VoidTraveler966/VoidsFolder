@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.voidtraveler.klasor" android:versionCode="4" android:versionName="0.4">
+    package="com.voidtraveler.klasor" android:versionCode="5" android:versionName="0.5">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <queries>
@@ -18,52 +18,332 @@
             </intent-filter>
         </activity>
         <activity android:name=".KlasorActivity" android:exported="false" android:theme="@style/Pencere"
-            android:taskAffinity="" android:excludeFromRecents="true"
+            android:taskAffinity="" android:excludeFromRecents="true" android:windowSoftInputMode="adjustResize"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"/>
-        <!-- Uygulamalar kısmındaki klasör simgeleri. Sıra Ayir.AD ile aynı. -->
+        <!-- Uygulamalar kısmındaki klasör simgeleri: sıra Cekmece.HAZIR ile aynı, ardından adı hazır olmayanlar için
+             numaralı yuvalar. Her görünümün ayrı takımı var; hangilerinin açık olacağını Cekmece belirler. -->
         <activity-alias android:name=".Klasor0" android:targetActivity=".KlasorActivity" android:exported="true"
-            android:label="Oyun" android:icon="@mipmap/ikon_oyun">
+            android:enabled="true" android:label="Oyun" android:icon="@mipmap/ikon_oyun">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
         <activity-alias android:name=".Klasor1" android:targetActivity=".KlasorActivity" android:exported="true"
-            android:label="Sosyal" android:icon="@mipmap/ikon_sosyal">
+            android:enabled="true" android:label="Sosyal" android:icon="@mipmap/ikon_sosyal">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
         <activity-alias android:name=".Klasor2" android:targetActivity=".KlasorActivity" android:exported="true"
-            android:label="Okul" android:icon="@mipmap/ikon_okul">
+            android:enabled="true" android:label="Okul" android:icon="@mipmap/ikon_okul">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
         <activity-alias android:name=".Klasor3" android:targetActivity=".KlasorActivity" android:exported="true"
-            android:label="Araçlar" android:icon="@mipmap/ikon_arac">
+            android:enabled="true" android:label="Araçlar" android:icon="@mipmap/ikon_arac">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
         <activity-alias android:name=".Klasor4" android:targetActivity=".KlasorActivity" android:exported="true"
-            android:label="Medya" android:icon="@mipmap/ikon_medya">
+            android:enabled="true" android:label="Medya" android:icon="@mipmap/ikon_medya">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
         <activity-alias android:name=".Klasor5" android:targetActivity=".KlasorActivity" android:exported="true"
-            android:label="Diğer" android:icon="@mipmap/ikon_diger">
+            android:enabled="true" android:label="Diğer" android:icon="@mipmap/ikon_diger">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <!-- Aynı klasörler, Android görünümünün simgeleriyle. Görünüm seçilince Cekmece açar. -->
+        <activity-alias android:name=".Klasor6" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Oyunlar" android:icon="@mipmap/ikon_oyun">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor7" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Müzik" android:icon="@mipmap/ikon_medya">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor8" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Video" android:icon="@mipmap/ikon_medya">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor9" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Fotoğraf" android:icon="@mipmap/ikon_medya">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor10" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Alışveriş" android:icon="@mipmap/ikon_harf_a">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor11" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Banka" android:icon="@mipmap/ikon_harf_b">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor12" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Spor" android:icon="@mipmap/ikon_harf_s">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor13" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Haber" android:icon="@mipmap/ikon_harf_h">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor14" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Yemek" android:icon="@mipmap/ikon_harf_y">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor15" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Seyahat" android:icon="@mipmap/ikon_harf_s">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor16" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Sağlık" android:icon="@mipmap/ikon_harf_s">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor17" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="İş" android:icon="@mipmap/ikon_harf_i">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor18" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Aile" android:icon="@mipmap/ikon_harf_a">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor19" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Favoriler" android:icon="@mipmap/ikon_harf_f">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor20" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="İnternet" android:icon="@mipmap/ikon_harf_i">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor21" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Google" android:icon="@mipmap/ikon_harf_g">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor22" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Samsung" android:icon="@mipmap/ikon_harf_s">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor23" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Yapay Zeka" android:icon="@mipmap/ikon_harf_y">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor24" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Kitap" android:icon="@mipmap/ikon_okul">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor25" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Dil" android:icon="@mipmap/ikon_harf_d">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor26" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Tasarım" android:icon="@mipmap/ikon_harf_t">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor27" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Yazılım" android:icon="@mipmap/ikon_harf_y">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor28" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Minecraft" android:icon="@mipmap/ikon_oyun">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Klasor29" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Gizli" android:icon="@mipmap/ikon_harf_g">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorBos0" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 1" android:icon="@mipmap/ikon_harf_genel">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorBos1" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 2" android:icon="@mipmap/ikon_harf_genel">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorBos2" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 3" android:icon="@mipmap/ikon_harf_genel">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorBos3" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 4" android:icon="@mipmap/ikon_harf_genel">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorBos4" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 5" android:icon="@mipmap/ikon_harf_genel">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorBos5" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 6" android:icon="@mipmap/ikon_harf_genel">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorBos6" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 7" android:icon="@mipmap/ikon_harf_genel">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorBos7" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 8" android:icon="@mipmap/ikon_harf_genel">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorBos8" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 9" android:icon="@mipmap/ikon_harf_genel">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorBos9" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 10" android:icon="@mipmap/ikon_harf_genel">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorBos10" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 11" android:icon="@mipmap/ikon_harf_genel">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorBos11" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 12" android:icon="@mipmap/ikon_harf_genel">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorBos12" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 13" android:icon="@mipmap/ikon_harf_genel">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorBos13" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 14" android:icon="@mipmap/ikon_harf_genel">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorBos14" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 15" android:icon="@mipmap/ikon_harf_genel">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorBos15" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 16" android:icon="@mipmap/ikon_harf_genel">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
         <activity-alias android:name=".KlasorAndroid0" android:targetActivity=".KlasorActivity" android:exported="true"
             android:enabled="false" android:label="Oyun" android:icon="@mipmap/android_oyun">
             <intent-filter>
@@ -101,6 +381,286 @@
         </activity-alias>
         <activity-alias android:name=".KlasorAndroid5" android:targetActivity=".KlasorActivity" android:exported="true"
             android:enabled="false" android:label="Diğer" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid6" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Oyunlar" android:icon="@mipmap/android_oyun">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid7" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Müzik" android:icon="@mipmap/android_medya">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid8" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Video" android:icon="@mipmap/android_medya">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid9" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Fotoğraf" android:icon="@mipmap/android_medya">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid10" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Alışveriş" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid11" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Banka" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid12" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Spor" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid13" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Haber" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid14" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Yemek" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid15" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Seyahat" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid16" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Sağlık" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid17" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="İş" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid18" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Aile" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid19" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Favoriler" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid20" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="İnternet" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid21" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Google" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid22" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Samsung" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid23" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Yapay Zeka" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid24" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Kitap" android:icon="@mipmap/android_okul">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid25" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Dil" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid26" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Tasarım" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid27" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Yazılım" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid28" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Minecraft" android:icon="@mipmap/android_oyun">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroid29" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Gizli" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroidBos0" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 1" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroidBos1" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 2" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroidBos2" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 3" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroidBos3" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 4" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroidBos4" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 5" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroidBos5" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 6" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroidBos6" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 7" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroidBos7" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 8" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroidBos8" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 9" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroidBos9" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 10" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroidBos10" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 11" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroidBos11" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 12" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroidBos12" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 13" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroidBos13" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 14" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroidBos14" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 15" android:icon="@mipmap/android_diger">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".KlasorAndroidBos15" android:targetActivity=".KlasorActivity" android:exported="true"
+            android:enabled="false" android:label="Klasör 16" android:icon="@mipmap/android_diger">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>

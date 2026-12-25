@@ -94,12 +94,19 @@ class Uygulamalar {
 
     int klasoru(Uyg x) {
         int k = elle.getInt(x.paket, x.oto);
-        return k >= 0 && k < Ayir.AD.length ? k : Ayir.DIGER;
+        return Klasorler.var(c, k) ? k : x.oto; // klasörü silinmişse kendi yerine döner
     }
 
     void tasi(Uyg x, int k) {
         if (k == x.oto) elle.edit().remove(x.paket).apply();
         else elle.edit().putInt(x.paket, k).apply();
+    }
+
+    /** Silinen klasörün uygulamaları kendiliğinden seçilen klasörlerine döner. */
+    void bosalt(int k) {
+        SharedPreferences.Editor e = elle.edit();
+        for (Map.Entry<String, ?> x : elle.getAll().entrySet()) if (Integer.valueOf(k).equals(x.getValue())) e.remove(x.getKey());
+        e.apply();
     }
 
     List<Uyg> klasor(int k) {

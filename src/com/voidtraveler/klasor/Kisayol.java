@@ -11,6 +11,7 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.drawable.Icon;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -34,7 +35,7 @@ class Kisayol {
     static ShortcutInfo yap(Uygulamalar u, int k) {
         Intent i = new Intent(u.c, KlasorActivity.class).setAction(Intent.ACTION_VIEW).putExtra("klasor", k)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        return new ShortcutInfo.Builder(u.c, no(k)).setShortLabel(Ayir.AD[k])
+        return new ShortcutInfo.Builder(u.c, no(k)).setShortLabel(Klasorler.ad(u.c, k))
                 .setIcon(Icon.createWithAdaptiveBitmap(resim(u, k, true))).setIntent(i).build();
     }
 
@@ -72,7 +73,7 @@ class Kisayol {
         Set<String> var = ekrandakiler(u.c);
         List<ShortcutInfo> l = new ArrayList<ShortcutInfo>();
         SharedPreferences.Editor e = s.edit();
-        for (int k = 0; k < Ayir.AD.length; k++) {
+        for (int k : Klasorler.hepsi(u.c)) {
             if (!var.contains(no(k))) { e.remove(no(k)); continue; }
             String iz = iz(u, k);
             if (iz.equals(s.getString(no(k), null))) continue;
@@ -84,9 +85,22 @@ class Kisayol {
         } catch (RuntimeException x) { /* sonraki tazelemede yeniden denenir */ }
     }
 
+    /** Silinen klasörün ana ekrandaki kısayolu soluk kalır, dokununca nedenini söyler. */
+    static void kapat(Context c, int k) {
+        c.getSharedPreferences("resim", Context.MODE_PRIVATE).edit().remove(no(k)).apply();
+        try { yonetici(c).disableShortcuts(Collections.singletonList(no(k)), "Bu klasör silindi"); }
+        catch (RuntimeException e) { /* kısayol yok */ }
+    }
+
+    /** Aynı numarayla yeniden açılan klasör eski kapalı kısayola takılmasın. */
+    static void ac(Context c, int k) {
+        try { yonetici(c).enableShortcuts(Collections.singletonList(no(k))); }
+        catch (RuntimeException e) { /* kısayol yok */ }
+    }
+
     private static String iz(Uygulamalar u, int k) {
         int tarz = Tarz.al(u.c), n = Tarz.sira(tarz);
-        StringBuilder b = new StringBuilder().append(tarz).append('\n');
+        StringBuilder b = new StringBuilder(Klasorler.ad(u.c, k)).append('\n').append(tarz).append('\n');
         List<Uygulamalar.Uyg> l = u.klasor(k);
         for (int i = 0; i < Math.min(n * n, l.size()); i++) b.append(l.get(i).kimlik).append(l.get(i).surum).append('\n');
         return b.toString();

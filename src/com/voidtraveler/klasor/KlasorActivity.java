@@ -7,14 +7,22 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
+import android.text.Editable;
+import android.text.InputFilter;
+import android.text.InputType;
 import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.AdapterView;
 import android.widget.BaseAdapter;
+import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.GridView;
+import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -32,14 +40,17 @@ public class KlasorActivity extends Activity {
     private LinearLayout kart;
     private List<Uygulamalar.Uyg> liste = new ArrayList<Uygulamalar.Uyg>();
     private final Izgara izgara = new Izgara();
+    /** Klasöre eklenebilecek uygulamalar ("Uygulama ekle" açıkken). */
+    private List<Uygulamalar.Uyg> disarida = new ArrayList<Uygulamalar.Uyg>();
     private TextView bos;
-    private boolean menude, android;
+    private boolean menude, android, degisti;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         Ui.hazirla(this);
         u = Uygulamalar.al(this);
-        klasor = Cekmece.klasoru(getIntent());
+        boolean yeni = getIntent().hasExtra("yeni");
+        klasor = Cekmece.klasoru(this, getIntent());
 
         FrameLayout zemin = new FrameLayout(this);
         zemin.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { finish(); } });
@@ -53,7 +64,8 @@ public class KlasorActivity extends Activity {
         p.setMargins(Ui.dp(16), Ui.dp(16), Ui.dp(16), Ui.dp(16));
         zemin.addView(kart, p);
         setContentView(zemin);
-        klasoruGoster();
+        if (yeni) duzenle(true);
+        else klasoruGoster();
     }
 
     @Override protected void onStart() {
@@ -67,11 +79,12 @@ public class KlasorActivity extends Activity {
     /** Ana ekrana dönülünce arkada açık pencere kalmasın. */
     @Override protected void onStop() {
         super.onStop();
+        kaydet();
         if (!isChangingConfigurations()) finish();
     }
 
     @Override public void onBackPressed() {
-        if (menude) klasoruGoster();
+        if (menude) { kaydet(); klasoruGoster(); }
         else super.onBackPressed();
     }
 
@@ -79,6 +92,7 @@ public class KlasorActivity extends Activity {
 
     private void yenile() {
         liste = u.klasor(klasor);
+        izgara.goster(liste);
         izgara.notifyDataSetChanged();
         if (bos != null) bos.setVisibility(liste.isEmpty() ? View.VISIBLE : View.GONE);
     }
@@ -92,17 +106,29 @@ public class KlasorActivity extends Activity {
         kart.addView(t, Ui.lp(W, H, 0, 0, 0));
     }
 
-    private void klasoruGoster() {
-        menude = false;
-        kart.removeAllViews();
-        baslik(Ayir.AD[klasor]);
+    private GridView izgaraYap(Izgara z) {
         GridView g = new GridView(this);
         g.setNumColumns(4);
         g.setVerticalSpacing(Ui.dp(6));
         g.setOverScrollMode(View.OVER_SCROLL_NEVER);
         g.setVerticalScrollBarEnabled(false);
         g.setSelector(Ui.basilir(0, 16));
-        g.setAdapter(izgara);
+        g.setAdapter(z);
+        return g;
+    }
+
+    /** Taşınan uygulamalardan sonra ana ekrandaki klasör resimlerini yeniler. */
+    private void kaydet() {
+        if (!degisti) return;
+        degisti = false;
+        u.tazele(null);
+    }
+
+    private void klasoruGoster() {
+        menude = false;
+        kart.removeAllViews();
+        baslik(Klasorler.ad(this, klasor));
+        GridView g = izgaraYap(izgara);
         g.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             public void onItemClick(AdapterView<?> a, View v, int i, long id) { ac(liste.get(i)); }
         });
@@ -116,8 +142,143 @@ public class KlasorActivity extends Activity {
         TextView ipucu = Ui.yazi(this, "Taşımak için uygulamaya basılı tut", 12, soluk(), false);
         ipucu.setGravity(Gravity.CENTER);
         kart.addView(ipucu, Ui.lp(W, H, 0, 0, 10));
+        LinearLayout alt = Ui.dizi(this, false);
+        TextView ekle = ortala(secenek("Uygulama ekle", new View.OnClickListener() { public void onClick(View v) { ekle(); } }));
+        TextView duzen = ortala(secenek("Düzenle", new View.OnClickListener() { public void onClick(View v) { duzenle(false); } }));
+        alt.addView(ekle, Ui.lp(0, H, 1, 0, 0));
+        alt.addView(duzen, Ui.lp(0, H, 1, 8, 0));
+        kart.addView(alt, Ui.lp(W, H, 0, 0, 10));
         yenile();
     }
+
+    /** Diğer klasörlerdeki uygulamalar; dokunulan bu klasöre geçer. */
+    private void ekle() {
+        menude = true;
+        kart.removeAllViews();
+        baslik("Uygulama ekle");
+        final TextView bilgi = Ui.yazi(this, "Dokunduğun uygulama " + Klasorler.ad(this, klasor) + " klasörüne geçer", 13, soluk(), false);
+        bilgi.setPadding(Ui.dp(10), Ui.dp(4), Ui.dp(10), 0);
+        kart.addView(bilgi);
+        disarida = new ArrayList<Uygulamalar.Uyg>();
+        for (Uygulamalar.Uyg x : u.hepsi) if (u.klasoru(x) != klasor) disarida.add(x);
+        final Izgara z = new Izgara();
+        z.goster(disarida);
+        GridView g = izgaraYap(z);
+        g.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            public void onItemClick(AdapterView<?> a, View v, int i, long id) {
+                Uygulamalar.Uyg x = disarida.get(i);
+                u.tasi(x, klasor);
+                degisti = true;
+                // Aynı uygulamanın birden çok simgesi varsa hepsi birlikte taşınır
+                for (int j = disarida.size() - 1; j >= 0; j--) if (disarida.get(j).paket.equals(x.paket)) disarida.remove(j);
+                z.notifyDataSetChanged();
+                bilgi.setText(x.ad + " eklendi");
+            }
+        });
+        kart.addView(g, Ui.lp(W, H, 1, 0, 10));
+        kart.addView(ortala(secenek("Bitti", new View.OnClickListener() { public void onClick(View v) { onBackPressed(); } })),
+                Ui.lp(W, H, 0, 0, 10));
+    }
+
+    /** Klasörün adı; yeniyse kaydedince klasör açılır. */
+    private void duzenle(final boolean yeni) {
+        menude = !yeni; // yeni klasörden geri dönünce pencere kapanır
+        kart.removeAllViews();
+        baslik(yeni ? "Yeni klasör" : "Düzenle");
+        // Klavye açıkken ya da ekran yatayken sığmazsa kayar
+        LinearLayout ic = Ui.dizi(this, true);
+        ScrollView kayan = new ScrollView(this);
+        kayan.addView(ic);
+        kart.addView(kayan, Ui.lp(W, H, 1, 0, 0));
+        final EditText ad = new EditText(this);
+        ad.setSingleLine();
+        ad.setTextColor(Ui.BEYAZ);
+        ad.setHintTextColor(soluk());
+        ad.setHint("Klasörün adı");
+        ad.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+        ad.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        ad.setFilters(new InputFilter[] {new InputFilter.LengthFilter(Klasorler.AD_UZUNLUK)});
+        ad.setBackground(Ui.kutu(android ? 0x1FFFFFFF : Ui.KUTU, 24));
+        ad.setPadding(Ui.dp(16), 0, Ui.dp(16), 0);
+        ad.setMinHeight(Ui.dp(48));
+        ic.addView(ad, Ui.lp(W, H, 0, 0, 12));
+        final TextView not = Ui.yazi(this, "", 13, soluk(), false);
+        not.setPadding(Ui.dp(10), 0, Ui.dp(10), 0);
+        ic.addView(not, Ui.lp(W, H, 0, 0, 8));
+        ad.addTextChangedListener(new TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+            public void onTextChanged(CharSequence s, int a, int b, int c) { }
+            public void afterTextChanged(Editable e) { not.setText(adNotu(yeni, e.toString())); }
+        });
+        ad.setText(yeni ? "" : Klasorler.ad(this, klasor));
+        ad.setSelection(ad.length());
+        not.setText(adNotu(yeni, ad.getText().toString()));
+
+        LinearLayout adlar = Ui.dizi(this, false);
+        for (final String h : Cekmece.HAZIR) {
+            int o = Klasorler.bul(this, h);
+            if (o >= 0 && (yeni || o != klasor)) continue;
+            adlar.addView(secenek(h, new View.OnClickListener() { public void onClick(View v) {
+                ad.setText(h);
+                ad.setSelection(ad.length());
+            } }), Ui.lp(H, H, 0, adlar.getChildCount() == 0 ? 0 : 6, 0));
+        }
+        HorizontalScrollView yan = new HorizontalScrollView(this);
+        yan.setHorizontalScrollBarEnabled(false);
+        yan.addView(adlar);
+        ic.addView(yan, Ui.lp(W, H, 0, 0, 10));
+
+        TextView tamam = ortala(secenek(yeni ? "Oluştur" : "Kaydet", new View.OnClickListener() { public void onClick(View v) {
+            String s = ad.getText().toString().trim(), sorun = Klasorler.sorun(KlasorActivity.this, yeni ? -1 : klasor, s);
+            if (sorun != null) { Toast.makeText(KlasorActivity.this, sorun, Toast.LENGTH_SHORT).show(); return; }
+            klavyeyiKapat(ad);
+            if (yeni) {
+                klasor = Klasorler.ac(KlasorActivity.this, s);
+                Kisayol.ac(KlasorActivity.this, klasor);
+            } else Klasorler.adla(KlasorActivity.this, klasor, s);
+            degisti = true;
+            Cekmece.esitle(KlasorActivity.this);
+            kaydet();
+            if (yeni) ekle();
+            else klasoruGoster();
+        } }));
+        tamam.setBackground(Ui.basilir(Ui.KIRMIZI, 24));
+        ic.addView(tamam, Ui.lp(W, H, 0, 0, 16));
+        if (!yeni && Klasorler.kullanicinin(klasor)) {
+            final TextView sil = ortala(secenek("Klasörü sil", null));
+            sil.setOnClickListener(new View.OnClickListener() {
+                private boolean emin;
+                public void onClick(View v) {
+                    if (!emin) { emin = true; sil.setText("Silmek için bir daha dokun"); return; }
+                    klavyeyiKapat(ad);
+                    int k = klasor;
+                    Cekmece.ayarla(KlasorActivity.this, k, true); // bu numara yeniden kullanılırsa gizli başlamasın
+                    Klasorler.sil(KlasorActivity.this, k);
+                    u.bosalt(k);
+                    Kisayol.kapat(KlasorActivity.this, k);
+                    Cekmece.esitle(KlasorActivity.this);
+                    u.tazele(null);
+                    Toast.makeText(KlasorActivity.this, "Klasör silindi, uygulamalar eski yerlerine döndü", Toast.LENGTH_LONG).show();
+                    finish();
+                }
+            });
+            ic.addView(sil, Ui.lp(W, H, 0, 0, 8));
+        }
+    }
+
+    /** Uygulamalar kısmındaki simgenin adı hazır adlardan olmak zorunda; kullanıcı bunu yazarken görsün. */
+    private String adNotu(boolean yeni, String ad) {
+        if (ad.trim().isEmpty()) return "Aşağıdaki hazır adlar uygulamalar kısmında da aynen görünür.";
+        if (Cekmece.hazir(ad) >= 0) return "Uygulamalar kısmında da bu adla görünür.";
+        return yeni ? "Uygulamalar kısmında bu ad yerine \"Klasör\" ve bir numara yazar. Aşağıdaki hazır adlar aynen görünür."
+                : "Uygulamalar kısmında \"" + Cekmece.etiket(klasor, ad) + "\" yazar. Aşağıdaki hazır adlar aynen görünür.";
+    }
+
+    private void klavyeyiKapat(View v) {
+        getSystemService(InputMethodManager.class).hideSoftInputFromWindow(v.getWindowToken(), 0);
+    }
+
+    private static TextView ortala(TextView t) { t.setGravity(Gravity.CENTER); return t; }
 
     private void ac(Uygulamalar.Uyg x) {
         try {
@@ -139,14 +300,14 @@ public class KlasorActivity extends Activity {
         ad.setPadding(Ui.dp(10), Ui.dp(4), Ui.dp(10), 0);
         kart.addView(ad);
         LinearLayout l = Ui.dizi(this, true);
-        for (int i = 0; i < Ayir.AD.length; i++) {
+        for (int i : Klasorler.hepsi(this)) {
             if (i == klasor) continue;
             final int k = i;
-            l.addView(secenek(Ayir.AD[i], new View.OnClickListener() { public void onClick(View v) {
+            l.addView(secenek(Klasorler.ad(this, i), new View.OnClickListener() { public void onClick(View v) {
                 u.tasi(x, k);
                 u.tazele(null); // ana ekrandaki resimler de değişsin
                 klasoruGoster();
-                Toast.makeText(KlasorActivity.this, x.ad + ": " + Ayir.AD[k], Toast.LENGTH_SHORT).show();
+                Toast.makeText(KlasorActivity.this, x.ad + ": " + Klasorler.ad(KlasorActivity.this, k), Toast.LENGTH_SHORT).show();
             } }), Ui.lp(W, H, 0, 0, 6));
         }
         l.addView(secenek("Uygulama bilgisi", new View.OnClickListener() { public void onClick(View v) {
@@ -180,8 +341,12 @@ public class KlasorActivity extends Activity {
     }
 
     private class Izgara extends BaseAdapter {
-        public int getCount() { return liste.size(); }
-        public Object getItem(int i) { return liste.get(i); }
+        private List<Uygulamalar.Uyg> l = new ArrayList<Uygulamalar.Uyg>();
+
+        void goster(List<Uygulamalar.Uyg> yeni) { l = yeni; }
+
+        public int getCount() { return l.size(); }
+        public Object getItem(int i) { return l.get(i); }
         public long getItemId(int i) { return i; }
 
         public View getView(int i, View v, ViewGroup g) {
@@ -197,7 +362,7 @@ public class KlasorActivity extends Activity {
                 t.setEllipsize(TextUtils.TruncateAt.END);
                 h.addView(t, Ui.lp(W, H, 0, 0, 6));
             }
-            Uygulamalar.Uyg x = liste.get(i);
+            Uygulamalar.Uyg x = l.get(i);
             u.simge(x, (ImageView) h.getChildAt(0));
             ((TextView) h.getChildAt(1)).setText(x.ad);
             return h;

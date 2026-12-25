@@ -74,4 +74,29 @@ public class T {
     Cekmece.ayarla(x,4,false);Tarz.koy(x,1);new Guncellendi().onReceive(x,new Intent(Intent.ACTION_MY_PACKAGE_REPLACED));
     Set<String> b=new TreeSet<>(Arrays.asList("AnaActivity","KlasorAndroid0","KlasorAndroid1","KlasorAndroid2","KlasorAndroid3","KlasorAndroid5"));assertEquals(b,simgeler());Cekmece.esitle(x);assertEquals(b,simgeler());
     Cekmece.ayarla(x,0,false);Cekmece.ayarla(x,4,true);Tarz.koy(x,0);Cekmece.esitle(x);assertEquals(new TreeSet<>(Arrays.asList("AnaActivity","Klasor1","Klasor2","Klasor3","Klasor4","Klasor5")),simgeler());}
+  static EditText kutu(View v){if(v instanceof EditText)return(EditText)v;if(v instanceof ViewGroup)for(int i=0;i<((ViewGroup)v).getChildCount();i++){EditText r=kutu(((ViewGroup)v).getChildAt(i));if(r!=null)return r;}return null;}
+  @Test public void etiketler() throws Exception{PackageManager m=x.getPackageManager();for(String on:new String[]{"Klasor","KlasorAndroid"}){
+    for(int i=0;i<Cekmece.HAZIR.length;i++)assertEquals(Cekmece.HAZIR[i],m.getActivityInfo(new ComponentName(x.getPackageName(),"com.voidtraveler.klasor."+on+i),PackageManager.MATCH_DISABLED_COMPONENTS).loadLabel(m).toString());
+    for(int i=0;i<Klasorler.EN_COK;i++){ActivityInfo a=m.getActivityInfo(new ComponentName(x.getPackageName(),"com.voidtraveler.klasor."+on+"Bos"+i),PackageManager.MATCH_DISABLED_COMPONENTS);assertEquals("Klasör "+(i+1),a.loadLabel(m).toString());assertNotNull(a.loadIcon(m));}}}
+  @Test public void yeniKlasor() throws Exception{u.tazele(null);idle();AnaActivity a=Robolectric.buildActivity(AnaActivity.class).setup().get();idle();shadowOf(a).getNextStartedActivity();
+    bul(kok(a),"Yeni klasör").performClick();Intent it=shadowOf(a).getNextStartedActivity();ActivityController<KlasorActivity> c=Robolectric.buildActivity(KlasorActivity.class,it).setup();KlasorActivity k=c.get();cek(k,"yeni");
+    kutu(kok(k)).setText("oyun");bul(kok(k),"Oluştur").performClick();assertEquals("ayni ad olmaz",6,Klasorler.hepsi(x).size());
+    kutu(kok(k)).setText("  ");bul(kok(k),"Oluştur").performClick();assertEquals(6,Klasorler.hepsi(x).size());
+    kutu(kok(k)).setText("Yarış");bul(kok(k),"Oluştur").performClick();idle();assertEquals("Yarış",Klasorler.ad(x,6));cek(k,"ekle");
+    GridView g=izg(kok(k));int n=g.getCount();assertEquals(u.hepsi.size(),n);String p0=((Uygulamalar.Uyg)g.getItemAtPosition(0)).ad;g.performItemClick(null,0,0);g.performItemClick(null,0,0);assertEquals(n-2,g.getCount());
+    bul(kok(k),"Bitti").performClick();idle();assertEquals(2,izg(kok(k)).getCount());assertEquals(p0,u.klasor(6).get(0).ad);cek(k,"yarisi");
+    assertTrue(simgeler().contains("KlasorBos6"));KlasorActivity y=Robolectric.buildActivity(KlasorActivity.class,new Intent(Intent.ACTION_MAIN).setComponent(new ComponentName(x.getPackageName(),"com.voidtraveler.klasor.KlasorBos6"))).setup().get();idle();assertNotNull(bul(kok(y),"Yarış"));
+    // hazir ada cevir: uygulamalar kisminda kendi adiyla
+    bul(kok(k),"Düzenle").performClick();cek(k,"duzen");bul(kok(k),"Spor").performClick();bul(kok(k),"Kaydet").performClick();idle();assertNotNull(bul(kok(k),"Spor"));assertFalse(simgeler().contains("KlasorBos6"));assertTrue(simgeler().contains("Klasor12"));
+    Tarz.koy(x,1);Cekmece.esitle(x);assertTrue(simgeler().contains("KlasorAndroid12"));assertEquals(8,simgeler().size());
+    a=Robolectric.buildActivity(AnaActivity.class).setup().get();E=3000;cek(a,"ana5");E=1424;
+    // sil
+    bul(kok(k),"Düzenle").performClick();bul(kok(k),"Klasörü sil").performClick();assertEquals(7,Klasorler.hepsi(x).size());bul(kok(k),"Silmek için bir daha dokun").performClick();idle();assertTrue(k.isFinishing());assertEquals(6,Klasorler.hepsi(x).size());assertEquals(7,simgeler().size());
+    int t=0;for(int i:Klasorler.hepsi(x))t+=u.klasor(i).size();assertEquals(u.hepsi.size(),t);}
+  @Test public void adDegistir() throws Exception{u.tazele(null);idle();Kisayol.yonetici(x).requestPinShortcut(Kisayol.yap(u,0),null);KlasorActivity k=pencere(0);bul(kok(k),"Düzenle").performClick();assertNull(bul(kok(k),"Klasörü sil"));kutu(kok(k)).setText("Oyunlar");bul(kok(k),"Kaydet").performClick();idle();
+    assertEquals("Oyunlar",Kisayol.yonetici(x).getPinnedShortcuts().get(0).getShortLabel().toString());assertTrue(simgeler().contains("Klasor6"));assertFalse(simgeler().contains("Klasor0"));assertEquals(10,u.klasor(0).size());
+    KlasorActivity y=Robolectric.buildActivity(KlasorActivity.class,new Intent(Intent.ACTION_MAIN).setComponent(new ComponentName(x.getPackageName(),"com.voidtraveler.klasor.Klasor6"))).setup().get();idle();assertNotNull(bul(kok(y),"Oyunlar"));
+    for(int i=0;i<10;i++){assertNull(Klasorler.sorun(x,-1,"K"+i));Klasorler.ac(x,"K"+i);}assertNotNull(Klasorler.sorun(x,-1,"Fazla"));Cekmece.esitle(x);assertEquals(17,simgeler().size());}
+  @Test public void eskiSurumden(){String o="com.voidtraveler.klasor.";PackageManager m=x.getPackageManager();Tarz.koy(x,1);for(int i=0;i<6;i++){m.setComponentEnabledSetting(new ComponentName(x.getPackageName(),o+"Klasor"+i),2,1);if(i!=5)m.setComponentEnabledSetting(new ComponentName(x.getPackageName(),o+"KlasorAndroid"+i),1,1);}
+    Set<String> b=simgeler();new Guncellendi().onReceive(x,new Intent(Intent.ACTION_MY_PACKAGE_REPLACED));assertEquals(b,simgeler());assertFalse(Cekmece.acik(x,5));assertTrue(Cekmece.acik(x,0));}
 }

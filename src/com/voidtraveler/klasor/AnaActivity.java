@@ -26,7 +26,7 @@ public class AnaActivity extends Activity {
     private static final int W = ViewGroup.LayoutParams.MATCH_PARENT, H = ViewGroup.LayoutParams.WRAP_CONTENT;
 
     private Uygulamalar u;
-    private LinearLayout satirlar;
+    private LinearLayout satirlar, anahtarlar;
     private TextView hepsi;
     private final TextView[] tarzlar = new TextView[Tarz.AD.length];
 
@@ -41,18 +41,21 @@ public class AnaActivity extends Activity {
         Ui.hazirla(this);
         u = Uygulamalar.al(this);
         TazeleIsi.kur(this);
-        Cekmece.esitle(this);
+        u.is.execute(new Runnable() { public void run() { Cekmece.esitle(u.c); } });
 
         LinearLayout k = Ui.dizi(this, true);
         k.setPadding(Ui.dp(20), Ui.dp(20), Ui.dp(20), Ui.dp(24));
         k.addView(Ui.yazi(this, "Klasörler", 30, Ui.BEYAZ, true));
-        k.addView(Ui.yazi(this, "Uygulamaların kendiliğinden ayrıldı. Klasörleri ana ekranına koy, yeni kurdukların da içine girer.",
+        k.addView(Ui.yazi(this, "Uygulamaların kendiliğinden ayrıldı. Klasörleri ana ekranına koy, yeni kurdukların da içine girer. Adını değiştirmek için klasörü aç.",
                 14, Ui.GRI, false), Ui.lp(W, H, 0, 0, 6));
         hepsi = Ui.dugme(this, "Hepsini ana ekrana koy", Ui.KIRMIZI);
         hepsi.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { hepsiniKoy(); } });
         k.addView(hepsi, Ui.lp(W, H, 0, 0, 16));
         satirlar = Ui.dizi(this, true);
         k.addView(satirlar, Ui.lp(W, H, 0, 0, 8));
+        TextView yeni = Ui.dugme(this, "Yeni klasör", Ui.ACIK);
+        yeni.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { pencere(-1); } });
+        k.addView(yeni, Ui.lp(W, H, 0, 0, 12));
         k.addView(Ui.yazi(this, "Görünüm", 22, Ui.BEYAZ, true), Ui.lp(W, H, 0, 0, 28));
         k.addView(Ui.yazi(this, "Klasör penceresi ve klasör simgeleri bu tarzda olur. Değiştirince uygulamalar kısmındaki simgelerin yeri değişebilir.", 14, Ui.GRI, false),
                 Ui.lp(W, H, 0, 0, 6));
@@ -68,7 +71,8 @@ public class AnaActivity extends Activity {
         k.addView(Ui.yazi(this, "Uygulamalar kısmı", 22, Ui.BEYAZ, true), Ui.lp(W, H, 0, 0, 28));
         k.addView(Ui.yazi(this, "Klasörler telefonunun uygulamalar kısmında da ayrı birer simge olarak durur. İstemediğini kapat.",
                 14, Ui.GRI, false), Ui.lp(W, H, 0, 0, 6));
-        for (int i = 0; i < Ayir.AD.length; i++) k.addView(anahtar(i), Ui.lp(W, H, 0, 0, 4));
+        anahtarlar = Ui.dizi(this, true);
+        k.addView(anahtarlar);
         ScrollView s = new ScrollView(this);
         s.setOverScrollMode(View.OVER_SCROLL_NEVER);
         s.addView(k);
@@ -88,13 +92,15 @@ public class AnaActivity extends Activity {
 
     private void ciz() {
         satirlar.removeAllViews();
+        anahtarlar.removeAllViews();
         Set<String> var = Kisayol.ekrandakiler(this);
         boolean eksik = false;
-        for (int k = 0; k < Ayir.AD.length; k++) {
+        for (int k : Klasorler.hepsi(this)) {
+            anahtarlar.addView(anahtar(k), Ui.lp(W, H, 0, 0, 4));
             int n = u.klasor(k).size();
             boolean ekranda = var.contains(Kisayol.no(k));
             if (n > 0 && !ekranda) eksik = true;
-            if (n > 0 || ekranda) satirlar.addView(satir(k, n, ekranda), Ui.lp(W, H, 0, 0, 8));
+            if (n > 0 || ekranda || Klasorler.kullanicinin(k)) satirlar.addView(satir(k, n, ekranda), Ui.lp(W, H, 0, 0, 8));
         }
         hepsi.setVisibility(eksik ? View.VISIBLE : View.GONE);
         if (u.hepsi.isEmpty())
@@ -113,7 +119,7 @@ public class AnaActivity extends Activity {
             u.ana.post(new Runnable() { public void run() { r.setImageBitmap(b); } });
         } });
         LinearLayout y = Ui.dizi(this, true);
-        TextView ad = Ui.yazi(this, Ayir.AD[k], 20, Ui.BEYAZ, true);
+        TextView ad = Ui.yazi(this, Klasorler.ad(this, k), 20, Ui.BEYAZ, true);
         ad.setSingleLine();
         ad.setEllipsize(TextUtils.TruncateAt.END);
         y.addView(ad);
@@ -125,7 +131,7 @@ public class AnaActivity extends Activity {
             s.addView(t);
         } else {
             TextView t = Ui.dugme(this, "Koy", Ui.ACIK);
-            t.setContentDescription(Ayir.AD[k] + " klasörünü ana ekrana koy");
+            t.setContentDescription(Klasorler.ad(this, k) + " klasörünü ana ekrana koy");
             t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
                 if (beklenen >= 0) return;
                 sira.clear();
@@ -135,10 +141,15 @@ public class AnaActivity extends Activity {
             s.addView(t, Ui.lp(H, H, 0, 8, 0));
         }
         s.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-            startActivity(new Intent(AnaActivity.this, KlasorActivity.class).putExtra("klasor", k)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+            pencere(k);
         } });
         return s;
+    }
+
+    /** Klasörü açar; k -1 ise yeni klasör penceresini. */
+    private void pencere(int k) {
+        startActivity(new Intent(this, KlasorActivity.class).putExtra(k < 0 ? "yeni" : "klasor", k)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
     }
 
     private void tarzSec(int t) {
@@ -161,7 +172,7 @@ public class AnaActivity extends Activity {
     /** Klasörün uygulamalar kısmındaki simgesini açıp kapatır. */
     private View anahtar(final int k) {
         Switch a = new Switch(this);
-        a.setText(Ayir.AD[k]);
+        a.setText(Klasorler.ad(this, k));
         a.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
         a.setTextColor(Ui.BEYAZ);
         a.setMinHeight(Ui.dp(48));
@@ -177,7 +188,7 @@ public class AnaActivity extends Activity {
         if (beklenen >= 0) return;
         sira.clear();
         Set<String> var = Kisayol.ekrandakiler(this);
-        for (int k = 0; k < Ayir.AD.length; k++)
+        for (int k : Klasorler.hepsi(this))
             if (!u.klasor(k).isEmpty() && !var.contains(Kisayol.no(k))) sira.add(k);
         siradaki();
     }

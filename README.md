@@ -9,6 +9,7 @@ Uygulamalarını kendiliğinden klasörlere ayıran Android uygulaması. Ana ekr
 - Uygulamaları Oyun, Sosyal, Okul, Araçlar, Medya ve Diğer klasörlerine ayırır. Yeni kurdukların da içine girer.
 - Klasörleri ana ekrana kısayol olarak koyar, uygulamalar listesinde de ayrı simge olarak gösterir.
 - Yanlış yere giren uygulamayı basılı tutup başka klasöre taşıyabilirsin.
+- Kendi klasörünü açabilir, klasörlerin adını değiştirebilirsin.
 - İki görünümü var: Noktalı ve Android.
 - İnternet izni yoktur, hiçbir bilgi telefondan çıkmaz.
 
@@ -17,7 +18,7 @@ Android 8 ve üstünde çalışır.
 ## Bilinmesi gerekenler
 
 - Android, başka uygulamaların ana ekranda gerçek klasör açmasına izin vermez. Bunlar klasör gibi çalışan kısayollardır.
-- Uygulamalar listesindeki simgelerin resmi sabittir, yalnızca görünüm seçilince değişir. Ana ekrandakiler içindeki uygulamaları gösterir, yenilenmeleri birkaç saat sürebilir.
+- Uygulamalar listesindeki simgelerin resmi sabittir, yalnızca görünüm seçilince değişir. Hazır adlardan biri olmayan klasör orada "Klasör 7" gibi görünür. Ana ekrandakiler içindeki uygulamaları gösterir, yenilenmeleri birkaç saat sürebilir.
 
 ## Derleme
 
@@ -34,6 +35,7 @@ An Android app that sorts your installed apps into folders automatically, withou
 - Sorts apps into Games, Social, School, Tools, Media and Other. Newly installed apps are added too.
 - Puts each folder on the home screen as a shortcut and in the app drawer as its own icon.
 - Long-press an app inside a folder to move it to another one.
+- Create your own folders and rename any folder.
 - Two looks: dotted and Android-like.
 - No internet permission. Nothing leaves your phone.
 
