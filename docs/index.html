@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Void's Folder: uygulamalarını klasörlere ayıran Android uygulaması</title>
+<meta name="description" content="Uygulamalarını Oyun, Sosyal, Okul gibi klasörlere kendiliğinden ayırır. Ana ekranını değiştirmez, internet izni istemez. Ücretsiz ve açık kaynak.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Void's Folder">
+<meta property="og:description" content="Uygulamalarını kendiliğinden klasörlere ayıran Android uygulaması.">
+<meta property="og:image" content="https://voidtraveler966.github.io/VoidsFolder/og.png">
+<meta property="og:url" content="https://voidtraveler966.github.io/VoidsFolder/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="preload" href="doto.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="ust sar">
+  <a class="ad" href="./"><img src="ikon.svg" alt="" width="36" height="36">Void's Folder</a>
+  <a href="https://github.com/VoidTraveler966/VoidsFolder">GitHub</a>
+</header>
+
+<main>
+  <section class="giris sar">
+    <div class="soz">
+      <h1>Uygulamaların klasörüne kendi girsin</h1>
+      <p class="ozet">Void's Folder telefonundaki uygulamaları Oyun, Sosyal, Okul gibi klasörlere ayırır. Yeni kurdukların da yerini bulur. Ana ekran uygulaman aynı kalır.</p>
+      <a class="indir" data-indir href="https://github.com/VoidTraveler966/VoidsFolder/releases/download/v0.5/voids-folder-0.5.apk">APK'yı indir</a>
+      <p class="kucuk">Ücretsiz. Android 8 ve üstü. Sürüm <span data-surum>0.5</span>, <span data-boyut>84 KB</span>.</p>
+    </div>
+
+    <div class="deneme">
+      <div class="telefon" id="telefon" data-tarz="nokta">
+        <div id="sahne"></div>
+        <div id="pencere" role="dialog" aria-modal="false" aria-labelledby="pencere-ad" hidden>
+          <h2 id="pencere-ad"></h2>
+          <ul id="pencere-liste"></ul>
+          <button type="button" id="kapat">Kapat</button>
+        </div>
+      </div>
+      <div class="ayar">
+        <button type="button" id="ayir">Klasörle</button>
+        <div class="tarz" role="group" aria-label="Görünüm">
+          <button type="button" data-sec="nokta" aria-pressed="true">Noktalı</button>
+          <button type="button" data-sec="android" aria-pressed="false">Android</button>
+        </div>
+      </div>
+      <p class="kucuk">Dene: bir klasöre dokun, görünümü değiştir.</p>
+    </div>
+  </section>
+
+  <section class="sar bolum">
+    <h2>Neler yapar</h2>
+    <dl class="ozellik">
+      <div><dt>Kendi ayırır</dt><dd>Oyun, Sosyal, Okul, Araçlar, Medya ve Diğer hazır gelir. Tek tek sürüklemezsin.</dd></div>
+      <div><dt>Senin klasörlerin</dt><dd>Yeni klasör açar, adını değiştirirsin. Yanlış yere giren uygulamayı basılı tutup taşırsın.</dd></div>
+      <div><dt>İki yerde durur</dt><dd>Klasörler ana ekranda kısayol, uygulamalar listesinde ayrı simge olur.</dd></div>
+      <div><dt>İnternete çıkmaz</dt><dd>İnternet izni yoktur, bu yüzden hiçbir bilgi gönderemez. Kodunu <a href="https://github.com/VoidTraveler966/VoidsFolder">GitHub'da</a> okuyabilirsin.</dd></div>
+    </dl>
+  </section>
+
+  <section class="sar bolum">
+    <h2>Kurulum</h2>
+    <ol class="adim">
+      <li><b>APK'yı indir.</b> Dosya inince bildirimden ya da İndirilenler klasöründen aç.</li>
+      <li><b>Yüklemeye izin ver.</b> Uygulama Play Store'da olmadığı için telefon "bu kaynaktan yükle" iznini sorar.</li>
+      <li><b>Klasörleri yerleştir.</b> Uygulamayı aç, "Hepsini ana ekrana koy"a bas.</li>
+    </ol>
+    <p><a class="indir" data-indir href="https://github.com/VoidTraveler966/VoidsFolder/releases/download/v0.5/voids-folder-0.5.apk">APK'yı indir</a></p>
+    <p class="kucuk"><a href="https://youtube.com/shorts/lCKHdQCjdoE">Kısa videoda nasıl göründüğünü izle</a></p>
+  </section>
+
+  <section class="sar bolum">
+    <h2>Bilmen gerekenler</h2>
+    <details><summary>Bunlar gerçek Android klasörü mü?</summary><p>Hayır. Android, bir uygulamanın ana ekranda gerçek klasör açmasına izin vermez. Bunlar dokununca klasör gibi açılan kısayollardır.</p></details>
+    <details><summary>Uygulamaların eski simgeleri kaybolur mu?</summary><p>Hayır, yerlerinde kalır. İstersen telefonunun kendi "uygulamaları gizle" ayarıyla gizleyebilirsin. Bu ayar her telefonda yoktur.</p></details>
+    <details><summary>Klasör simgesi neden hemen değişmiyor?</summary><p>Ana ekrandaki simge içindeki uygulamaları gösterir ama yenilenmesi birkaç saat sürebilir. Uygulamalar listesindeki simge ise sabit bir resimdir.</p></details>
+    <details><summary>Kendi yazdığım ad neden "Klasör 7" görünüyor?</summary><p>Yalnız uygulamalar listesinde böyle olur, çünkü oradaki adlar önceden hazırlanmak zorunda. Müzik, Banka, Spor gibi 30 hazır addan birini seçersen aynen görünür.</p></details>
+    <details><summary>Uygulamanın dili ne?</summary><p>Şimdilik yalnız Türkçe.</p></details>
+  </section>
+</main>
+
+<footer class="sar">
+  <p>Void Traveler yaptı. Kodu <a href="https://github.com/VoidTraveler966/VoidsFolder/blob/main/LICENSE">MIT lisanslı</a>, Doto yazı tipi <a href="doto-LICENSE.txt">kendi lisansıyla</a> gelir.</p>
+  <p><a href="https://github.com/VoidTraveler966/VoidsFolder/issues">Hata bildir</a></p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
