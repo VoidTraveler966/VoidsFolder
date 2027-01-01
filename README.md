@@ -2,6 +2,8 @@
 
 Uygulamalarını kendiliğinden klasörlere ayıran Android uygulaması. Ana ekranını (launcher) değiştirmez. [English below](#english)
 
+**[Tanıtım ve indirme sayfası](https://voidtraveler966.github.io/VoidsFolder/)**
+
 ![Ekran görüntüleri](docs/ekran.png)
 
 ## Ne yapar?
